@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Psikotes Kandidat — Rusuhat</title>
+  <link rel="icon" type="image/jpeg" href="assets/RUSUHAT.jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- NAVBAR (Muncul saat mengerjakan tes) -->
+  <header id="test-header" class="header hidden">
+    <div class="header-left">
+      <img src="assets/RUSUHAT.jpeg" alt="Logo Rusuhat" class="header-logo" />
+      <div class="header-title">
+        <span id="active-test-title">Psikotes DISC</span>
+        <small id="active-candidate-name">Nama Kandidat</small>
+      </div>
+    </div>
+    <div class="header-right">
+      <div id="timer-box" class="timer-box hidden">
+        <span class="timer-label">Sisa Waktu</span>
+        <span id="timer-display" class="timer-display">00:00</span>
+      </div>
+      <div class="progress-badge">
+        <span id="progress-text">0 / 0</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== 1. HALAMAN LOGIN & BIODATA ==================== -->
+    <section id="screen-login" class="card auth-card">
+      <div class="brand-hero">
+        <img src="assets/RUSUHAT.jpeg" alt="Logo Rusuhat" class="brand-logo" />
+        <h1>Portal Psikotes Kandidat</h1>
+        <p class="subtitle">Rumah Sunat Sehat (Rusuhat) — Seleksi Rekrutmen</p>
+      </div>
+      <div class="accent-bar"></div>
+
+      <form id="login-form" class="form-grid">
+        <div class="form-group">
+          <label for="token">Token Akses (Dari HR) <span class="req">*</span></label>
+          <input type="text" id="token" placeholder="Contoh: RSS-2026-XYZ" autocomplete="off" required />
+        </div>
+
+        <div class="form-group">
+          <label for="fullName">Nama Lengkap <span class="req">*</span></label>
+          <input type="text" id="fullName" placeholder="Sesuai KTP" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email <span class="req">*</span></label>
+            <input type="email" id="email" placeholder="nama@email.com" required />
+          </div>
+          <div class="form-group">
+            <label for="phone">No. WhatsApp <span class="req">*</span></label>
+            <input type="tel" id="phone" placeholder="08xxxxxxxxxx" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="position">Posisi yang Dilamar <span class="req">*</span></label>
+            <select id="position" required>
+              <option value="">-- Pilih Posisi --</option>
+              <option value="PIC Klinik">PIC Klinik</option>
+              <option value="Dokter">Dokter</option>
+              <option value="Perawat">Perawat</option>
+              <option value="Apoteker">Apoteker</option>
+              <option value="Branch Manager">Branch Manager</option>
+              <option value="CSO">CSO</option>
+              <option value="Staff Cabang">Staff Cabang</option>
+              <option value="Staff Asset">Staff Asset</option>
+              <option value="Content Creator">Content Creator</option>
+              <option value="HR Staff">HR Staff</option>
+              <option value="HR Manager">HR Manager</option>
+              <option value="Staff Product & Operasional">Staff Product & Operasional</option>
+              <option value="Staff Accounting">Staff Accounting</option>
+              <option value="Marketing & Sales Manager">Marketing & Sales Manager</option>
+              <option value="IT Staff">IT Staff</option>
+              <option value="Magang">Magang</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="branch">Penempatan Cabang <span class="req">*</span></label>
+            <select id="branch" required>
+              <option value="">-- Pilih Cabang --</option>
+              <option value="Cabang Serang">Cabang Serang</option>
+              <option value="Cabang Cilegon">Cabang Cilegon</option>
+              <option value="Cabang Lebak">Cabang Lebak</option>
+              <option value="Cabang Citra Raya">Cabang Citra Raya</option>
+              <option value="Cabang Tangsel">Cabang Tangsel</option>
+              <option value="Cabang Cipondoh">Cabang Cipondoh</option>
+              <option value="Cabang Depok">Cabang Depok</option>
+              <option value="Management">Management</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="testType">Pilih Modul Psikotes <span class="req">*</span></label>
+          <select id="testType" required>
+            <option value="DISC">Psikotes DISC (Kepribadian Kerja)</option>
+            <option value="CFIT3B">Psikotes CFIT 3B (Kemampuan Kognitif)</option>
+          </select>
+        </div>
+
+        <div id="login-error" class="alert-error hidden"></div>
+
+        <button type="submit" class="btn btn-primary btn-block">Mulai Instruksi Tes →</button>
+      </form>
+    </section>
+
+    <!-- ==================== 2. HALAMAN INSTRUKSI ==================== -->
+    <section id="screen-instruction" class="card hidden">
+      <h2 id="inst-title">Instruksi Pengerjaan</h2>
+      <div class="accent-bar"></div>
+      <div id="inst-content" class="instruction-box"></div>
+      <div class="action-row">
+        <button type="button" class="btn btn-outline" onclick="showScreen('screen-login')">← Kembali</button>
+        <button type="button" id="btn-start-test" class="btn btn-primary">Saya Mengerti, Mulai Sekarang</button>
+      </div>
+    </section>
+
+    <!-- ==================== 3. HALAMAN TES DISC ==================== -->
+    <section id="screen-disc" class="card hidden">
+      <div class="question-meta">
+        <span id="disc-number-badge" class="badge">Soal 1 dari 24</span>
+        <span class="hint">Pilih 1 pernyataan <b>Paling (P)</b> dan 1 pernyataan <b>Kurang (K)</b></span>
+      </div>
+
+      <div class="table-responsive">
+        <table class="disc-table">
+          <thead>
+            <tr>
+              <th class="col-choice">P (Paling)</th>
+              <th class="col-choice">K (Kurang)</th>
+              <th>Pernyataan</th>
+            </tr>
+          </thead>
+          <tbody id="disc-options-body"></tbody>
+        </table>
+      </div>
+
+      <div id="disc-error" class="alert-error hidden"></div>
+
+      <div class="nav-row">
+        <button type="button" id="disc-prev" class="btn btn-outline">← Sebelumnya</button>
+        <div id="disc-dots" class="dots-container"></div>
+        <button type="button" id="disc-next" class="btn btn-primary">Selanjutnya →</button>
+        <button type="button" id="disc-submit" class="btn btn-success hidden">Selesai & Kirim Jawaban</button>
+      </div>
+    </section>
+
+    <!-- ==================== 4. HALAMAN TES CFIT 3B ==================== -->
+    <section id="screen-cfit" class="card hidden">
+      <div class="question-meta">
+        <span id="cfit-subtest-badge" class="badge">Subtes 1</span>
+        <span id="cfit-number-badge" class="badge badge-light">Soal 1</span>
+      </div>
+
+      <div id="cfit-question-area" class="cfit-area">
+        <p id="cfit-prompt" class="cfit-prompt"></p>
+        <div id="cfit-image-wrap" class="cfit-image-wrap">
+          <img id="cfit-image" src="" alt="Gambar Soal CFIT" />
+        </div>
+        <div id="cfit-options" class="cfit-options"></div>
+        <p id="cfit-multi-note" class="hint hidden">* Pilih tepat <b>2 jawaban</b> pada subtes ini.</p>
+      </div>
+
+      <div class="nav-row">
+        <button type="button" id="cfit-prev" class="btn btn-outline">← Sebelumnya</button>
+        <div id="cfit-dots" class="dots-container"></div>
+        <button type="button" id="cfit-next" class="btn btn-primary">Selanjutnya →</button>
+        <button type="button" id="cfit-finish-subtest" class="btn btn-success hidden">Lanjut Subtes Berikutnya</button>
+      </div>
+    </section>
+
+    <!-- ==================== 5. HALAMAN SELESAI ==================== -->
+    <section id="screen-done" class="card auth-card hidden">
+      <div class="brand-hero">
+        <img src="assets/RUSUHAT.jpeg" alt="Logo Rusuhat" class="brand-logo" />
+        <div class="success-icon">✓</div>
+        <h1>Tes Berhasil Dikirim!</h1>
+        <p class="subtitle">
+          Terima kasih telah menyelesaikan psikotes seleksi rekrutmen <b>Rusuhat (Rumah Sunat Sehat)</b>.
+          Hasil pengerjaan Anda telah tersimpan dan akan ditinjau oleh tim HR kami.
+        </p>
+      </div>
+      <div id="submit-status-box" class="status-box"></div>
+      <button type="button" class="btn btn-primary btn-block" onclick="location.reload()">
+        Kembali ke Halaman Awal
+      </button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    © 2026 Rusuhat — Rumah Sunat Sehat. Portal Asesmen Rekrutmen Internal.
+  </footer>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay" class="loading-overlay hidden">
+    <div class="spinner"></div>
+    <p id="loading-text">Mengirim jawaban Anda ke server...</p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
