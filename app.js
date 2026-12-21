@@ -4,8 +4,8 @@
  * Nanti tempelkan URL Web App GAS setelah di-deploy di Google Sheets masing-masing.
  */
 const CONFIG = {
-  DISC_GAS_URL: "",
-  CFIT_GAS_URL: "",
+  DISC_GAS_URL: "https://script.google.com/macros/s/AKfycbzrkyNOfpbUW8PItsKJckYNggCCVkspxHl_zXkOxQO8ZQ1T-hacFcVnRlC_8gc9UcTI/exec",
+  CFIT_GAS_URL: "https://script.google.com/macros/s/AKfycbyh6uRRArsAO16Nt7l7qYQc15-3WBL0vQp2yoCQLJjvE8PQFbKH1K8khy2xhk1mbFAD_g/exec",
 };
 
 // ==================== SAMPLE DATA SOAL DISC ====================
