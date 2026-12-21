@@ -50,8 +50,8 @@ const CFIT_SUBTESTS = [
     multiSelect: false,
     options: ["A", "B", "C", "D", "E", "F"],
     questions: [
-      { id: 1, prompt: "Pilih gambar yang paling tepat untuk melengkapi deret berikut:", image: "assets/RUSUHAT.jpeg" },
-      { id: 2, prompt: "Pilih gambar yang paling tepat untuk melengkapi deret berikut:", image: "assets/RUSUHAT.jpeg" },
+      { id: 1, prompt: "Pilih gambar yang paling tepat untuk melengkapi deret berikut:", image: "RUSUHAT.jpeg" },
+      { id: 2, prompt: "Pilih gambar yang paling tepat untuk melengkapi deret berikut:", image: "RUSUHAT.jpeg" },
     ],
   },
   {
@@ -61,7 +61,7 @@ const CFIT_SUBTESTS = [
     multiSelect: true, // Pilih tepat 2 jawaban
     options: ["A", "B", "C", "D", "E"],
     questions: [
-      { id: 1, prompt: "Pilih DUA gambar yang berbeda dari kelompoknya:", image: "assets/RUSUHAT.jpeg" },
+      { id: 1, prompt: "Pilih DUA gambar yang berbeda dari kelompoknya:", image: "RUSUHAT.jpeg" },
     ],
   },
   {
@@ -71,7 +71,7 @@ const CFIT_SUBTESTS = [
     multiSelect: false,
     options: ["A", "B", "C", "D", "E", "F"],
     questions: [
-      { id: 1, prompt: "Pilih gambar yang tepat untuk mengisi kotak kosong:", image: "assets/RUSUHAT.jpeg" },
+      { id: 1, prompt: "Pilih gambar yang tepat untuk mengisi kotak kosong:", image: "RUSUHAT.jpeg" },
     ],
   },
   {
@@ -81,7 +81,7 @@ const CFIT_SUBTESTS = [
     multiSelect: false,
     options: ["A", "B", "C", "D", "E"],
     questions: [
-      { id: 1, prompt: "Pilih gambar dengan kondisi penempatan titik yang sama:", image: "assets/RUSUHAT.jpeg" },
+      { id: 1, prompt: "Pilih gambar dengan kondisi penempatan titik yang sama:", image: "RUSUHAT.jpeg" },
     ],
   },
 ];
